@@ -151,19 +151,10 @@ FlashHead models use a custom architecture name (e.g., `FlashHeadQwen3VLForCondi
 
 ### 🏗️ Supported Architectures
 
-See most recent architectures in [_FLASHHEAD_ARCHITECTURES](https://github.com/embedl/flash-head/blob/master/src/flash_head/__init__.py):
-```python
-_FLASHHEAD_ARCHITECTURES = {
-    "FlashHeadLlamaForCausalLM": "vllm.model_executor.models.llama:LlamaForCausalLM",
-    "FlashHeadQwen3ForCausalLM": "vllm.model_executor.models.qwen3:Qwen3ForCausalLM",
-    "FlashHeadQwen3VLForConditionalGeneration": "vllm.model_executor.models.qwen3_vl:Qwen3VLForConditionalGeneration",
-    "FlashHeadQwen3_5ForCausalLM": "vllm.model_executor.models.qwen3_5:Qwen3_5ForCausalLM",
-    "FlashHeadQwen3_5MoeForCausalLM": "vllm.model_executor.models.qwen3_5:Qwen3_5MoeForCausalLM",
-    "FlashHeadQwen3_5ForConditionalGeneration": "vllm.model_executor.models.qwen3_5:Qwen3_5ForConditionalGeneration",
-    "FlashHeadQwen3_5MoeForConditionalGeneration": "vllm.model_executor.models.qwen3_5:Qwen3_5MoeForConditionalGeneration",
-    "FlashHeadGemma3ForCausalLM": "vllm.model_executor.models.gemma3:Gemma3ForCausalLM",
-}
-```
+The `FlashHead` prefix is only a safety trip — it makes stock vLLM refuse the model when the plugin is missing. When the plugin is installed it simply **strips the prefix** and lets vLLM load the standard base architecture (`FlashHead<Base>` → `<Base>`), so **any architecture vLLM already supports works**.
+
+FlashHead itself activates from `flash_head_cache_dir` in the model config, independent of the architecture name. As a result a model that keeps its **standard** architecture name (no `FlashHead` prefix) but ships a `flash_head_cache_dir` also gets FlashHead applied — the prefix is purely about the no-plugin safety error.
+
 
 
 ## 📤 Publishing FlashHead Models
